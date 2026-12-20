@@ -20,7 +20,7 @@ plutil -replace CFBundleVersion -string "$build" "$plist"
 plutil -replace CFBundleShortVersionString -string "$version" "$plist"
 plutil -replace LSMinimumSystemVersion -string 26.0 "$plist"
 plutil -lint "$plist"
-lipo -verify_arch arm64 "$app/Contents/MacOS/HDMoney"
+lipo "$app/Contents/MacOS/HDMoney" -verify_arch arm64
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
 ln -s /Applications "$tmp/image/Applications"
