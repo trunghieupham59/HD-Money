@@ -17,3 +17,6 @@ xcuserdata/
 *.log
 *.zip
 backups/
+
+dist/
+*.dmg

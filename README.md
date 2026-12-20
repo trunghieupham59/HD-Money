@@ -30,3 +30,18 @@ Sổ và lựa chọn giao diện nằm tại `~/Library/Application Support/Don
 - `Sources/MoneyAI.swift` xử lý nhập liệu với FoundationModels.
 - `Resources/index.html` chứa giao diện và logic sổ, dự báo, lịch lặp.
 - `Design/HDMoney.svg` là thiết kế gốc của biểu tượng.
+
+## Phát hành
+
+Tải bản dành cho Apple Silicon tại [GitHub Releases](https://github.com/trunghieupham59/HD-Money/releases). Bản DMG yêu cầu macOS 26 trở lên và dùng chữ ký ad hoc. Bản này chưa được Apple công chứng.
+
+Để đóng gói và kiểm tra DMG trên máy, chạy `./scripts/dmg.sh v1.2.3`. Tệp DMG và SHA-256 được tạo trong `dist/`.
+
+Để phát hành từ commit đã kiểm tra, thay số phiên bản trong ví dụ sau bằng một phiên bản mới.
+
+```sh
+git tag -a v1.2.3 -m "HD・Money v1.2.3"
+git push origin v1.2.3
+```
+
+GitHub Actions chạy kiểm thử, biên dịch, xác minh chữ ký và ảnh đĩa, rồi tạo Release kèm DMG và mã kiểm tra SHA-256. Tag có hậu tố như `v1.2.3-beta.1` tạo bản phát hành thử. Push nhánh thông thường không phát hành.

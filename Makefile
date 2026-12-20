@@ -11,7 +11,7 @@ build:
 	mkdir -p "$$app/Contents/MacOS" "$$app/Contents/Resources"; \
 	cp -X Info.plist "$$app/Contents/Info.plist"; \
 	cp -X Resources/index.html Resources/hills.png Resources/HDMoney.icns "$$app/Contents/Resources/"; \
-	swiftc -module-cache-path .build/cache $(SOURCES) -o "$$app/Contents/MacOS/HDMoney"; \
+	swiftc $(SWIFT_FLAGS) -module-cache-path .build/cache $(SOURCES) -o "$$app/Contents/MacOS/HDMoney"; \
 	codesign --force --sign - "$$app"; \
 	codesign --verify --strict "$$app"; \
 	ditto --norsrc "$$app" "$(APP)"; \
